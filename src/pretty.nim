@@ -65,9 +65,9 @@ proc escapeString*(v: string, q = "\""): string =
     of '\r'.Rune: result.add r"\r"
     of '\t'.Rune: result.add r"\t"
     else:
-      # If the rune is a control character, print it's code
-      echo (r: r, i: r.int32)
       if r.int32 in {0..0x001F, 0x007F, 0x0080..0x009F}:
+        # If the rune is a control character, print it's code
+        echo (r: r, i: r.int32)
         result.add "\\u" & toHex(r.int32, 4).toLowerAscii()
       else:
         result.add r
